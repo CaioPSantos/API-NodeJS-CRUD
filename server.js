@@ -1,3 +1,5 @@
+const swaggerUi = require('swagger-ui-express')
+const swaggerSpec = require('./docs/swagger')
 const express = require('express')
 const mongoose = require('mongoose')
 const cors = require('cors')
@@ -21,6 +23,9 @@ app.get('/', (req, res) => {
 
 // rotas de pedidos
 app.use('/order', orderRoutes)
+
+//
+app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerSpec))
 
 // iniciar servidor
 app.listen(3000, () => {

@@ -59,11 +59,19 @@ router.get('/:id', async (req, res) => {
 
     const order = await Order.findById(req.params.id)
 
-    res.json(order)
+    if (!order) {
+      return res.status(404).json({
+        erro: "Pedido não encontrado"
+      })
+    }
+
+    res.status(200).json(order)
 
   } catch (error) {
 
-    res.status(500).json({ erro: error.message })
+    res.status(400).json({
+      erro: "ID inválido"
+    })
 
   }
 
